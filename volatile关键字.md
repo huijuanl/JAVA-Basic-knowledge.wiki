@@ -47,5 +47,8 @@ volatile的缺点
 volatile只能让被他修饰内容具有可见性，但不能保证它具有原子性。比如 volatile int a = 0；之后有一个操作 a++；这个变量a具有可见性，但是a++ 依然是一个非原子操作，也就这这个操作同样存在线程安全问题。）
 
 参考链接:
+--
+
 原子性和可见性概念：https://blog.csdn.net/jaryle/article/details/51442192
+
 为什么volatile没有原子性？：https://www.cnblogs.com/Mainz/p/3556430.html
