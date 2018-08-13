@@ -12,6 +12,7 @@ synchronized关键字和volatile关键字比较
 --
 volatile关键字是线程同步的轻量级实现，所以volatile性能肯定比synchronized关键字要好。但是volatile关键字只能用于变量而synchronized关键字可以修饰方法以及代码块。
 
+
 synchronized关键字在JavaSE1.6之后进行了主要包括为了减少获得锁和释放锁带来的性能消耗而引入的偏向锁和轻量级
 锁以及其它各种优化之后执行效率有了显著提升，实际开发中使用synchronized关键字还是更多一些。
 
@@ -41,6 +42,10 @@ volatile的缺点
 * 可见性(Visibility)
 
 可见性就是指当一个线程修改了线程共享变量的值，其它线程能够立即得知这个修改
-https://blog.csdn.net/jaryle/article/details/51442192
+
 
 volatile只能让被他修饰内容具有可见性，但不能保证它具有原子性。比如 volatile int a = 0；之后有一个操作 a++；这个变量a具有可见性，但是a++ 依然是一个非原子操作，也就这这个操作同样存在线程安全问题。）
+
+参考链接:
+原子性和可见性概念：https://blog.csdn.net/jaryle/article/details/51442192
+为什么volatile没有原子性？：https://www.cnblogs.com/Mainz/p/3556430.html
