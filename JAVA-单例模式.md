@@ -108,5 +108,6 @@ public class Singleton3 {
 
 参考链接:
 --
-* 为什么要双重检查锁 https://blog.csdn.net/u010365819/article/details/80240255
+* 为什么要双重检查锁？ https://blog.csdn.net/u010365819/article/details/80240255
 * 为什么要用volatile? https://www.zhihu.com/question/56606703
+* 面试中单例模式有几种写法？https://monkeysayhi.github.io/2017/09/27/%E9%9D%A2%E8%AF%95%E4%B8%AD%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F%E6%9C%89%E5%87%A0%E7%A7%8D%E5%86%99%E6%B3%95%EF%BC%9F/
