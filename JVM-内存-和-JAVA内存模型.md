@@ -67,5 +67,7 @@ Java内存模型与上面提到的JVM运行时数据区(JVM Runtime Data Areas)�
 参考链接
 --
 https://www.zhihu.com/question/27339390
+
 堆外内存: https://www.jianshu.com/p/50be08b54bee
+
 https://blog.csdn.net/yanjiangdi/article/details/77935019
