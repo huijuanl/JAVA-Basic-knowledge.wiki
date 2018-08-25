@@ -122,6 +122,11 @@ JDK1.8中线程池类的构造函数如下:
 
 > handler 任务拒绝策略，当运行线程数已达到maximumPoolSize，队列也已经装满时会调用该参数拒绝任务，有默认实现。
 
+线程池处理流程
+--
+
+ <div align=center><img width="600" height="300" src="https://github.com/huijuanl/MarkdownPhotos/blob/master/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B.png?raw=true"/></div>
+
 
 参考链接
 --
