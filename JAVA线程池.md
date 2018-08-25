@@ -92,9 +92,7 @@ Java通过实现Executors类提供四种线程池，分别为：
 > ④newScheduleThreadExecutor
 > 大小无限制的线程池，支持定时和周期性的执行线程
 
-<div align=center><img width="600" height="300" src="https://github.com/huijuanl/MarkdownPhotos/blob/master/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E6%A1%86%E5%9B%BE2.png?raw=true"/></div>
-
-
+ <div align=center><img width="400" height="600" src="https://github.com/huijuanl/MarkdownPhotos/blob/master/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E6%A1%86%E5%9B%BE2.png?raw=true"/></div>
 
 JDK1.8中线程池类的构造函数如下:
 ```
@@ -107,6 +105,8 @@ JDK1.8中线程池类的构造函数如下:
              Executors.defaultThreadFactory(), defaultHandler);
     }
 ```
+
+
 
 讲一下线程池的各个参数的含义和实现原理
 --
@@ -129,7 +129,7 @@ JDK1.8中线程池类的构造函数如下:
 --
 
 
- <div align=center><img width="800" height="1600" src="https://github.com/huijuanl/MarkdownPhotos/blob/master/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B.png?raw=true"/></div>
+ <div align=center><img width="600" height="400" src="https://github.com/huijuanl/MarkdownPhotos/blob/master/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B.png?raw=true"/></div>
 
      
 从上面的分析中，我们可以看出线程池运行的4个阶段：
