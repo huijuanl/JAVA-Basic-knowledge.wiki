@@ -127,6 +127,16 @@ JDK1.8中线程池类的构造函数如下:
 
  <div align=center><img width="600" height="300" src="https://github.com/huijuanl/MarkdownPhotos/blob/master/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B.png?raw=true"/></div>
 
+     
+从上面的分析中，我们可以看出线程池运行的4个阶段：
+
+>(1)：poolSize < corePoolSize，则直接创建新的线程(核心线程)来执行当前提交的任务；
+
+>(2)：poolSize = corePoolSize，并且此时阻塞队列没有满，那么会将当前任务添加到阻塞队列中，如果此时存在工作线程(非核心线程)的话，那么会由工作线程来处理该阻塞队列中的任务，如果此时工作线程数量为0的话，那么会创建一个工作线程(非核心线程)出来；
+
+>(3)：poolSize = corePoolSize，并且此时阻塞队列已经满了，那么会直接创建新的工作线程(非核心线程)来处理阻塞队列中的任务；
+
+>(4)：poolSize = maximumPoolSize，并且此时阻塞队列也满了的话，那么会触发拒绝机制，具体决绝策略采用的是什么就要看我们创建ThreadPoolExecutor的时候传入的RejectExecutionHandler参数了
 
 参考链接
 --
