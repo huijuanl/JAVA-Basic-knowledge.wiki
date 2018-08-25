@@ -13,6 +13,17 @@ new Thread的弊端
 
 > 根据系统的环境情况，可以自动或手动设置线程数量，达到运行的最佳效果；少了浪费了系统资源，多了造成系统拥挤效率不高。用线程池控制线程数量，其他线程排 队等候。一个任务执行完毕，再从队列的中取最前面的任务开始执行。若队列中没有等待进程，线程池的这一资源处于等待。当一个新任务需要运行时，如果线程池 中有等待的工作线程，就可以开始运行了；否则进入等待队列。
 
+比较重要的几个类：
+
+> ExecutorService： 真正的线程池接口。
+
+> ScheduledExecutorService： 能和Timer/TimerTask类似，解决那些需要任务重复执行的问题。
+
+> ThreadPoolExecutor： ExecutorService的默认实现。
+
+> ScheduledThreadPoolExecutor： 继承ThreadPoolExecutor的ScheduledExecutorService接口实现，周期性任务调度的类实现。
+
+要配置一个线程池是比较复杂的，尤其是对于线程池的原理不是很清楚的情况下，很有可能配置的线程池不是较优的，因此在Executors类里面提供了一些静态工厂，生成一些常用的线程池。
 Java 四种线程池
 --
 Java通过实现Executors类提供四种线程池，分别为：
