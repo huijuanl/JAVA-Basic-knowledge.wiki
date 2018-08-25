@@ -13,6 +13,54 @@ new Thread的弊端
 
 > 根据系统的环境情况，可以自动或手动设置线程数量，达到运行的最佳效果；少了浪费了系统资源，多了造成系统拥挤效率不高。用线程池控制线程数量，其他线程排 队等候。一个任务执行完毕，再从队列的中取最前面的任务开始执行。若队列中没有等待进程，线程池的这一资源处于等待。当一个新任务需要运行时，如果线程池 中有等待的工作线程，就可以开始运行了；否则进入等待队列。
 
+```
+   java.util.concurrent.Executor, java.util.concurrent.ExecutorService, java.util.concurrent. Executors 这三者均是 Java 
+
+Executor 框架的一部分，用来提供线程池的功能。因为创建和管理线程非常心累，并且操作系统通常对线程数有限制，所以建议使用线程池来并发执行
+
+任务，而不是每次请求进来时创建一个线程。使用线程池不仅可以提高应用的响应时间，还可以避免"java.lang.OutOfMemoryError: unable to 
+
+create new native thread" 之类的错误。
+```
+
+Executor, ExecutorService, 和 Executors 最主要的区别是 Executor 是一个抽象层面的核心接口
+
+* Executor
+
+```
+public interface Executor {
+    void execute(Runnable command);
+}
+
+```
+
+* ExecutorService
+
+ExecutorService 接口 对 Executor 接口进行了扩展，提供了返回 Future 对象，终止，关闭线程池等方法。当调用 shutDown 方法时，线程池会停
+止接受新的任务，但会完成正在 pending 中的任务。
+
+```
+public interface ExecutorService extends Executor {
+	void shutdown();
+	<T> Future<T> submit(Callable<T> task);
+	<T> Future<T> submit(Runnable task, T result);
+	<T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> tasks, long timeout, TimeUnit unit) throws InterruptedException;
+}
+```
+
+* Executors 是一个工具类，类似于 Collections。提供工厂方法来创建不同类型的线程池
+
+```
+public class Executors {
+    public static ExecutorService newFixedThreadPool(int nThreads) {
+        return new ThreadPoolExecutor(nThreads, nThreads, 0L, TimeUnit.MILLISECONDS,new LinkedBlockingQueue<Runnable>());
+        }
+        
+     public static ExecutorService newCachedThreadPool() {
+        return new ThreadPoolExecutor(0, Integer.MAX_VALUE, 60L, TimeUnit.SECONDS, new SynchronousQueue<Runnable>());
+        }
+}
+```
 比较重要的几个类：
 
 > ExecutorService： 真正的线程池接口。
