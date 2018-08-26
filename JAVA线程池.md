@@ -80,16 +80,16 @@ Java 四种线程池
 --
 Java通过实现Executors类提供四种线程池，分别为：
 
-> ①newSingleThreadExecutor
+> ①new SingleThreadExecutor
 > 单个线程的线程池，即线程池中每次只有一个线程工作，单线程串行执行任务
 
-> ②newFixedThreadExecutor(n)
+> ②new FixedThreadExecutor(n)
 > 固定数量的线程池，没提交一个任务就是一个线程，直到达到线程池的最大数量，然后后面进入等待队列直到前面的任务完成才继续执行
 
-> ③newCacheThreadExecutor（推荐使用）
+> ③new CacheThreadExecutor（推荐使用）
 > 可缓存线程池，当线程池大小超过了处理任务所需的线程，那么就会回收部分空闲（一般是60秒无执行）的线程，当有任务来时，又智能的添加新线程来执行。
 
-> ④newScheduleThreadExecutor
+> ④new ScheduleThreadExecutor
 > 大小无限制的线程池，支持定时和周期性的执行线程
 
  <div align=center><img width="400" height="600" src="https://github.com/huijuanl/MarkdownPhotos/blob/master/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E6%A1%86%E5%9B%BE2.png?raw=true"/></div>
