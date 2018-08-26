@@ -21,6 +21,12 @@ String另外一个字符串常量池的属性。像下面这样字符串one和tw
 String one = "someString";
 String two = "someString";
 ```
+
+字符串常量池在Java内存区域的哪个位置？
+--
+在JDK6.0及之前版本，字符串常量池是放在Perm Gen区(也就是方法区)中；
+在JDK7.0版本，字符串常量池被移到了堆中了。至于为什么移到堆内，大概是由于方法区的内存空间太小了。
+
 参考链接
 --
 https://blog.csdn.net/u014628886/article/details/52203649
