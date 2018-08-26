@@ -73,7 +73,7 @@ java中new一个对象是由多个步骤组成的，而这些步骤可能会被�
 --
 ```
 public class Singleton2 {
-    private static final Singleton2 singleton = new Singleton2();
+    private static final Singleton2 singleton = new Singleton2();//加不加final都可以
     private Singleton2() {
     }
     public static Singleton2 getInstance() {
@@ -91,7 +91,7 @@ public class Singleton3 {
     // 加载一个类时，其内部类不会同时被加载。
     // 一个内部类被加载，当且仅当其某个静态成员（静态域、构造器、静态方法等）被调用时发生。
     private static class SingletonHolder {
-        private static final Singleton3 singleton = new Singleton3();
+        private static final Singleton3 singleton = new Singleton3();//加不加final都可以
         private SingletonHolder() {
         }
     }
@@ -105,6 +105,19 @@ public class Singleton3 {
 * 相对于饿汉模式，Holder模式仅增加了一个静态内部类的成本，
 * 与饱汉的线程安全写法的效果相当（略优），都是比较受欢迎的实现方式。同样建议考虑。
 * 该实现方式比较简单，而且既实现了由前述事实所保证的惰性初始化（Lazy-Initialazation），又由JVM保证了多线程并发访问的正确性。
+
+饿汉式中关于用不用final关键字？
+--
+在单例模式中，如果存在释放资源的情况下，就不能加final修饰了
+```
+public void releaseInstance(){ 
+    if(instance != null){ 
+        instance = null; 
+    } 
+}
+```
+释放资源之后，如果需要重新使用这个单例，就必须存在重新初始化的过程，所以不能加final，对于不需要释放资源的情况，可以加final
+总而言之，要不要加final修饰，可以根据情况而定。
 
 参考链接:
 --
